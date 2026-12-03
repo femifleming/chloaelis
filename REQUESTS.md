@@ -244,3 +244,4 @@ Every request typed while this was being designed and built with Claude Code, in
 > remove the old project name from everything on this computer and on github, it was an old name for something, i dont want it to show up next to plugins or anywhere on here or github, everything has its own name now, remove that title from things.
 
 (Each plug-in now lists under its own maker name in hosts; bundle IDs, LV2 URIs, preset/last-patch folders, docs and code follow. The hidden 4-letter manufacturer code is unchanged, so saved sessions still open.)
+- 2026-12-03 — "do the obliqsonic and chloealis clap" → Chloaeilius 0.5.0 is also a CLAP (3rd order as before): clap-juce-extensions pinned to 3837f4a, cmake/Clap.cmake (Ambisonic port), in the macOS, Windows and Linux downloads and the Homebrew cask.

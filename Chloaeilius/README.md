@@ -56,7 +56,7 @@ Where the sound goes:
   - **⁙ 16 ch**: the Ambisonics themselves, for a multichannel interface or to route into another app (for example through BlackHole into REAPER and an IEM decoder).
 - **Options** (the audio device and channels), **fullscreen** (cmd+F, esc to leave) and the help, as in Chloaelis.
 
-The plug-ins (AU, VST3, LV2) have no Listen switch: in a DAW they always send the Ambisonics to your decoder. The desktop app works at 3rd order.
+The plug-ins (CLAP, AU, VST3, LV2) have no Listen switch: in a DAW they always send the Ambisonics to your decoder. The desktop app works at 3rd order.
 
 ![The desktop app](docs/views/chloaeilius_desktop.png)
 

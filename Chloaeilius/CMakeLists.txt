@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.22)
 set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Universal binary")
 set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS")
 
-project(Chloaeilius VERSION 0.4.1 LANGUAGES C CXX)
+project(Chloaeilius VERSION 0.5.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -31,7 +31,7 @@ endif()
 option(CHLOAEILIUS_COPY_AFTER_BUILD "Install the plug-ins into the user plug-in folders after building" OFF)
 
 juce_add_plugin(Chloaeilius
-    VERSION 0.4.1
+    VERSION 0.5.0
     COMPANY_NAME "Chloaelis"
     BUNDLE_ID "com.chloaelis.chloaeilius"
     PLUGIN_MANUFACTURER_CODE Chls
@@ -84,6 +84,12 @@ target_link_libraries(Chloaeilius
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags)
+
+# Chloaeilius is also a CLAP (spatial plug-ins: CLAP + VST3 + AU), through clap-juce-extensions (the submodule
+# third_party/clap-juce-extensions, pinned to 3837f4a; cmake/Clap.cmake patches its wrapper so the 16-channel
+# Ambisonic output is a CLAP "ambisonic" port, ACN / SN3D). Artefact: Chloaeilius_artefacts/<config>/CLAP/Chloaeilius.clap
+include("${CHL_ROOT}/cmake/Clap.cmake")
+clap_add(Chloaeilius "com.chloaelis.chloaeilius" audio-effect ambisonic)
 
 option(CHLOAEILIUS_BUILD_TESTS "Build offline DSP + host tests" ON)
 if(CHLOAEILIUS_BUILD_TESTS)
